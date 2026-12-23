@@ -6,6 +6,9 @@ name: Iteration Trigger
 # app via MCP so it can continue iterating on feedback. Capped at 10 self-posts
 # per PR to avoid runaway loops.
 #
+# Dependabot PRs are skipped: their runs can't read repository secrets, and the
+# failed job would land on main's latest commit, where Railway waits for CI.
+#
 # Required secrets:
 #   GEOFFE_GA_PAT  - personal access token for Geoffe-Ga with `pull-requests: write`.
 #                    Without this the comment would post as github-actions[bot]
@@ -26,7 +29,8 @@ jobs:
     name: Post executive summary
     if: |
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'pull_request'
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Resolve PR number from head branch
