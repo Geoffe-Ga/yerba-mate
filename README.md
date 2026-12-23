@@ -215,7 +215,7 @@ yerba-mate/
 ├── main.py            # Standalone TSV-printing script (legacy / cron)
 ├── requirements.txt   # Runtime deps
 ├── pyproject.toml     # Tooling config (mypy / ruff / pytest / coverage)
-├── runtime.txt        # Python 3.12.12
+├── runtime.txt        # Python 3.12.16
 ├── scripts/           # check-all.sh, test.sh, lint.sh, format.sh, security.sh
 ├── tests/             # unit / integration / property tests
 └── CLAUDE.md          # Engineering doctrine
