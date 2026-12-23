@@ -52,6 +52,7 @@ jobs:
           PR: ${{ steps.pr.outputs.number }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           MARKER: '<!-- iteration-trigger -->'
+          REVIEW_BOT: 'claude[bot]'
         run: |
           set -euo pipefail
 
@@ -65,8 +66,12 @@ jobs:
             exit 0
           fi
 
-          # Find latest Claude review comment (its body contains 'Verdict').
-          CLAUDE=$(jq -c '[.[] | select(.body | test("Verdict"))] | last // empty' comments.json)
+          # Find the review bot's latest comment (its body contains 'Verdict').
+          # The author check matters: anyone can comment on a public PR, and a
+          # verdict from someone else must never clear one.
+          CLAUDE=$(jq -c --arg bot "$REVIEW_BOT" \
+            '[.[] | select(.user.login == $bot and (.body | test("Verdict")))] | last // empty' \
+            comments.json)
           if [ -z "$CLAUDE" ]; then
             echo "No Claude review yet - skipping"
             exit 0
