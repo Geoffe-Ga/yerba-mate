@@ -24,3 +24,6 @@ pre-commit>=3.4.0
 
 # Type stubs
 types-PyYAML>=6.0.0
+
+# Workflow parsing for the iteration-trigger tests
+PyYAML>=6.0.0
